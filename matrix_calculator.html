@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>矩阵计算器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .matrix-calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .matrix-input {
+            margin-bottom: 20px;
+        }
+
+        .matrix-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .matrix-cell {
+            width: 60px;
+            height: 40px;
+            margin-right: 10px;
+            padding: 5px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .matrix-operations {
+            margin-bottom: 20px;
+        }
+
+        .operation-btn {
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .operation-btn:hover {
+            background-color: #004d99;
+        }
+
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">多功能计算器</div>
+            <div class="navbar-menu">
+                <a href="index.html" class="navbar-link">首页</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">计算器 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="index.html" class="navbar-link">标准计算器</a>
+                        <a href="scientific.html" class="navbar-link">科学计算器</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link active">数学工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="math_tools.html" class="navbar-link">全部工具</a>
+                        <a href="equation_solver.html" class="navbar-link">方程组计算器</a>
+                        <a href="quadratic_equation.html" class="navbar-link">二次方程求解</a>
+                        <a href="matrix_calculator.html" class="navbar-link active">矩阵计算器</a>
+                        <a href="polynomial_division.html" class="navbar-link">多项式除法</a>
+                        <a href="rational_root.html" class="navbar-link">有理根定理</a>
+                        <a href="perfect_square_trinomial.html" class="navbar-link">完全平方三项式</a>
+                        <a href="root_calculator.html" class="navbar-link">开根计算器</a>
+                        <a href="quaternion_calculator.html" class="navbar-link">四元数计算器</a>
+                        <a href="substitution_method.html" class="navbar-link">代入法求解</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">单位换算 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="unit_converter.html" class="navbar-link">全部单位</a>
+                        <a href="length_converter.html" class="navbar-link">长度</a>
+                        <a href="weight_converter.html" class="navbar-link">重量</a>
+                        <a href="area_converter.html" class="navbar-link">面积</a>
+                        <a href="volume_converter.html" class="navbar-link">体积</a>
+                        <a href="temperature_converter.html" class="navbar-link">温度</a>
+                        <a href="time_converter.html" class="navbar-link">时间</a>
+                        <a href="speed_converter.html" class="navbar-link">速度</a>
+                        <a href="energy_converter.html" class="navbar-link">能量</a>
+                        <a href="power_converter.html" class="navbar-link">功率</a>
+                        <a href="pressure_converter.html" class="navbar-link">压力</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">函数工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="function_graph.html" class="navbar-link">函数图像绘制</a>
+                        <a href="trigonometric.html" class="navbar-link">三角函数计算器</a>
+                        <a href="logarithmic.html" class="navbar-link">对数指数计算器</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-container">
+                    <input type="text" id="search-input" placeholder="搜索工具...">
+                    <button id="search-button" class="search-button">搜索</button>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+        </div>
+    </nav>
+    <div class="calculator-container">
+        <div class="matrix-calculator-container">
+            <h1>矩阵计算器</h1>
+            <p>进行矩阵的基本运算，包括加法、减法、乘法和求逆等。</p>
+
+            <div class="matrix-dimensions">
+                <label for="matrix-rows-a">矩阵 A 行数:</label>
+                <input type="number" id="matrix-rows-a" min="1" max="10" value="2">
+                <label for="matrix-cols-a">矩阵 A 列数:</label>
+                <input type="number" id="matrix-cols-a" min="1" max="10" value="2">
+                <button id="generate-matrix-a">生成矩阵 A</button>
+            </div>
+
+            <div id="matrix-a-container" class="matrix-input">
+                <h3>矩阵 A</h3>
+                <!-- 矩阵 A 会在这里动态生成 -->
+            </div>
+
+            <div class="matrix-dimensions">
+                <label for="matrix-rows-b">矩阵 B 行数:</label>
+                <input type="number" id="matrix-rows-b" min="1" max="10" value="2">
+                <label for="matrix-cols-b">矩阵 B 列数:</label>
+                <input type="number" id="matrix-cols-b" min="1" max="10" value="2">
+                <button id="generate-matrix-b">生成矩阵 B</button>
+            </div>
+
+            <div id="matrix-b-container" class="matrix-input">
+                <h3>矩阵 B</h3>
+                <!-- 矩阵 B 会在这里动态生成 -->
+            </div>
+
+            <div class="matrix-operations">
+                <button class="operation-btn" id="add-matrices">矩阵加法</button>
+                <button class="operation-btn" id="subtract-matrices">矩阵减法</button>
+                <button class="operation-btn" id="multiply-matrices">矩阵乘法</button>
+                <button class="operation-btn" id="invert-matrix-a">矩阵 A 求逆</button>
+                <button class="operation-btn" id="invert-matrix-b">矩阵 B 求逆</button>
+                <button class="operation-btn" id="clear-matrices">清除矩阵</button>
+            </div>
+
+            <div class="result-container">
+                <h3>计算结果</h3>
+                <div id="result-matrix"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="matrix_calculator.js"></script>
+</body>
+</html>

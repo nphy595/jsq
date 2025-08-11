@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜索功能测试</title>
+    <style>
+        .search-container {
+            position: relative;
+            margin: 20px;
+        }
+        #search-input {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            width: 200px;
+        }
+        .search-button {
+            padding: 8px 16px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 300px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .search-result-item a {
+            color: #333;
+            text-decoration: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="搜索功能...">
+        <button id="search-button" class="search-button">搜索</button>
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <script>
+        // 测试搜索功能
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.getElementById('search-button');
+        const searchResults = document.getElementById('search-results');
+
+        // 模拟功能数据
+        const features = [
+            { name: '标准计算器', url: 'standard_calculator.html' },
+            { name: '科学计算器', url: 'scientific.html' },
+            { name: '数学工具', url: 'math_tools.html' },
+            { name: '单位换算', url: 'unit_converter.html' }
+        ];
+
+        // 搜索函数
+        function searchFeatures(query) {
+            if (!query || query.length < 1) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            const filteredFeatures = features.filter(feature =>
+                feature.name.toLowerCase().includes(lowerQuery)
+            );
+
+            if (filteredFeatures.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">没有找到匹配的功能</div>';
+                searchResults.style.display = 'block';
+                return;
+            }
+
+            searchResults.innerHTML = filteredFeatures.map(feature => `
+                <div class="search-result-item">
+                    <a href="${feature.url}">${feature.name}</a>
+                </div>
+            `).join('');
+
+            searchResults.style.display = 'block';
+        }
+
+        // 点击事件
+        searchButton.addEventListener('click', function() {
+            searchFeatures(searchInput.value);
+        });
+
+        // 输入事件
+        searchInput.addEventListener('input', function() {
+            searchFeatures(this.value);
+        });
+
+        // 点击其他地方关闭结果
+        document.addEventListener('click', function(event) {
+            if (!searchInput.contains(event.target) && !searchResults.contains(event.target)) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

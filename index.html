@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多功能计算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">多功能计算器</div>
+            <div class="navbar-menu">
+                <a href="index.html" class="navbar-link active">首页</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">计算器 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="standard_calculator.html" class="navbar-link">标准计算器</a>
+                        <a href="scientific.html" class="navbar-link">科学计算器</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">数学工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="math_tools.html" class="navbar-link">全部工具</a>
+                        <a href="equation_solver.html" class="navbar-link">方程组计算器</a>
+                        <a href="quadratic_equation.html" class="navbar-link">二次方程求解</a>
+                        <a href="matrix_calculator.html" class="navbar-link">矩阵计算器</a>
+                        <a href="polynomial_division.html" class="navbar-link">多项式除法</a>
+                        <a href="rational_root.html" class="navbar-link">有理根定理</a>
+                        <a href="perfect_square_trinomial.html" class="navbar-link">完全平方三项式</a>
+                        <a href="root_calculator.html" class="navbar-link">开根计算器</a>
+                        <a href="quaternion_calculator.html" class="navbar-link">四元数计算器</a>
+                        <a href="substitution_method.html" class="navbar-link">代入法求解</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">单位换算 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="unit_converter.html" class="navbar-link">全部单位</a>
+                        <a href="length_converter.html" class="navbar-link">长度</a>
+                        <a href="weight_converter.html" class="navbar-link">重量</a>
+                        <a href="area_converter.html" class="navbar-link">面积</a>
+                        <a href="volume_converter.html" class="navbar-link">体积</a>
+                        <a href="temperature_converter.html" class="navbar-link">温度</a>
+                        <a href="time_converter.html" class="navbar-link">时间</a>
+                        <a href="speed_converter.html" class="navbar-link">速度</a>
+                        <a href="energy_converter.html" class="navbar-link">能量</a>
+                        <a href="power_converter.html" class="navbar-link">功率</a>
+                        <a href="pressure_converter.html" class="navbar-link">压力</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">函数工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="function_graph.html" class="navbar-link">函数图像绘制</a>
+                        <a href="trigonometric.html" class="navbar-link">三角函数计算器</a>
+                        <a href="logarithmic.html" class="navbar-link">对数指数计算器</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索功能...">
+                <button id="search-button" class="search-button">搜索</button>
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+            <div class="dropdown">
+                <button class="dropdown-btn navbar-link">设置 ▾</button>
+                <div class="dropdown-content">
+                    <a href="settings.html" class="navbar-link">设置页面</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="home-container">
+        <h1>欢迎使用多功能计算器</h1>
+        <p>请从上方导航栏选择您需要的计算器功能</p>
+        <div class="feature-grid">
+            <div class="feature-category">
+                <h2>计算器</h2>
+                <div class="category-cards">
+                    <div class="feature-card">
+                        <h3>标准计算器</h3>
+                        <p>基本的四则运算和百分比计算</p>
+                        <a href="standard_calculator.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>科学计算器</h3>
+                        <p>三角函数、指数、对数等高级计算</p>
+                        <a href="scientific.html">开始使用</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-category">
+                <h2>数学工具</h2>
+                <div class="category-cards">
+                    <div class="feature-card">
+                        <h3>方程组计算器</h3>
+                        <p>求解线性方程组</p>
+                        <a href="equation_solver.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>二次方程求解</h3>
+                        <p>求解二次方程的根</p>
+                        <a href="quadratic_equation.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>矩阵计算器</h3>
+                        <p>矩阵运算和变换</p>
+                        <a href="matrix_calculator.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>多项式除法</h3>
+                        <p>多项式的除法运算</p>
+                        <a href="polynomial_division.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>有理根定理</h3>
+                        <p>寻找多项式的有理根</p>
+                        <a href="rational_root.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>完全平方三项式</h3>
+                        <p>分解和计算完全平方三项式</p>
+                        <a href="perfect_square_trinomial.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>开根计算器</h3>
+                        <p>计算任意数的平方根和立方根</p>
+                        <a href="root_calculator.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>四元数计算器</h3>
+                        <p>四元数的各种运算</p>
+                        <a href="quaternion_calculator.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>代入法求解</h3>
+                        <p>用代入法解方程组</p>
+                        <a href="substitution_method.html">开始使用</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-category">
+                <h2>单位换算</h2>
+                <div class="category-cards">
+                    <div class="feature-card">
+                        <h3>长度换算</h3>
+                        <p>各种长度单位之间的转换</p>
+                        <a href="length_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>重量换算</h3>
+                        <p>各种重量单位之间的转换</p>
+                        <a href="weight_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>面积换算</h3>
+                        <p>各种面积单位之间的转换</p>
+                        <a href="area_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>体积换算</h3>
+                        <p>各种体积单位之间的转换</p>
+                        <a href="volume_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>温度换算</h3>
+                        <p>摄氏度、华氏度、开尔文转换</p>
+                        <a href="temperature_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>时间换算</h3>
+                        <p>各种时间单位之间的转换</p>
+                        <a href="time_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>速度换算</h3>
+                        <p>各种速度单位之间的转换</p>
+                        <a href="speed_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>能量换算</h3>
+                        <p>各种能量单位之间的转换</p>
+                        <a href="energy_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>功率换算</h3>
+                        <p>各种功率单位之间的转换</p>
+                        <a href="power_converter.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>压力换算</h3>
+                        <p>各种压力单位之间的转换</p>
+                        <a href="pressure_converter.html">开始使用</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-category">
+                <h2>函数工具</h2>
+                <div class="category-cards">
+                    <div class="feature-card">
+                        <h3>函数图像绘制</h3>
+                        <p>绘制各种函数的图像</p>
+                        <a href="function_graph.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>三角函数计算器</h3>
+                        <p>计算三角函数值</p>
+                        <a href="trigonometric.html">开始使用</a>
+                    </div>
+                    <div class="feature-card">
+                        <h3>对数指数计算器</h3>
+                        <p>计算对数和指数函数值</p>
+                        <a href="logarithmic.html">开始使用</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

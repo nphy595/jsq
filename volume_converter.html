@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体积单位换算</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .unit-converter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .converter-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .unit-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .unit-input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .unit-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .value-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .unit-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .convert-button {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 24px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .swap-button {
+            background-color: #e6e6e6;
+            color: #333;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            margin: auto;
+        }
+
+        .history-container {
+            background-color: #e6f7ff;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .history-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .history-list {
+            list-style-type: none;
+            padding: 0;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tool-description {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">多功能计算器</div>
+            <div class="navbar-menu">
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">计算器 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="index.html" class="navbar-link">首页</a>
+                        <a href="scientific.html" class="navbar-link">科学计算器</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">数学工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="math_tools.html" class="navbar-link">全部工具</a>
+                        <a href="equation_solver.html" class="navbar-link">方程组计算器</a>
+                        <a href="quadratic_equation.html" class="navbar-link">二次方程求解</a>
+                        <a href="matrix_calculator.html" class="navbar-link">矩阵计算器</a>
+                        <a href="polynomial_division.html" class="navbar-link">多项式除法</a>
+                        <a href="rational_root.html" class="navbar-link">有理根定理</a>
+                        <a href="perfect_square_trinomial.html" class="navbar-link">完全平方三项式</a>
+                        <a href="root_calculator.html" class="navbar-link">开根计算器</a>
+                        <a href="quaternion_calculator.html" class="navbar-link">四元数计算器</a>
+                        <a href="substitution_method.html" class="navbar-link">代入法求解</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link active">单位换算 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="unit_converter.html" class="navbar-link">全部单位</a>
+                        <a href="length_converter.html" class="navbar-link">长度</a>
+                        <a href="weight_converter.html" class="navbar-link">重量</a>
+                        <a href="area_converter.html" class="navbar-link">面积</a>
+                        <a href="volume_converter.html" class="navbar-link">体积</a>
+                        <a href="temperature_converter.html" class="navbar-link">温度</a>
+                        <a href="time_converter.html" class="navbar-link">时间</a>
+                        <a href="speed_converter.html" class="navbar-link">速度</a>
+                        <a href="energy_converter.html" class="navbar-link">能量</a>
+                        <a href="power_converter.html" class="navbar-link">功率</a>
+                        <a href="pressure_converter.html" class="navbar-link">压力</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">函数工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="function_graph.html" class="navbar-link">函数图像绘制</a>
+                        <a href="trigonometric.html" class="navbar-link">三角函数计算器</a>
+                        <a href="logarithmic.html" class="navbar-link">对数指数计算器</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索工具...">
+                <button id="search-button" class="search-button">搜索</button>
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+        </div>
+    </nav>
+    <div class="calculator-container">
+        <div class="unit-converter-container">
+            <h1>体积单位换算</h1>
+            <p>进行各种体积单位之间的换算</p>
+
+            <div class="converter-section">
+                <h3>体积换算</h3>
+                <div class="unit-inputs">
+                    <div class="unit-input-group">
+                        <label for="source-value" class="unit-label">输入值:</label>
+                        <input type="number" id="source-value" class="value-input" value="1">
+                        <label for="source-unit" class="unit-label">从单位:</label>
+                        <select id="source-unit" class="unit-select">
+                            <option value="cubic_meter">立方米 (m³)</option>
+                            <option value="cubic_kilometer">立方千米 (km³)</option>
+                            <option value="cubic_centimeter">立方厘米 (cm³)</option>
+                            <option value="cubic_millimeter">立方毫米 (mm³)</option>
+                            <option value="liter">升 (L)</option>
+                            <option value="milliliter">毫升 (mL)</option>
+                            <option value="cubic_inch">立方英寸 (in³)</option>
+                            <option value="cubic_foot">立方英尺 (ft³)</option>
+                            <option value="cubic_yard">立方码 (yd³)</option>
+                            <option value="gallon_us">美加仑 (US gal)</option>
+                            <option value="gallon_uk">英加仑 (UK gal)</option>
+                            <option value="fluid_ounce_us">美液盎司 (US fl oz)</option>
+                            <option value="fluid_ounce_uk">英液盎司 (UK fl oz)</option>
+                        </select>
+                    </div>
+
+                    <button id="swap-units" class="swap-button">⇄</button>
+
+                    <div class="unit-input-group">
+                        <label for="target-value" class="unit-label">结果值:</label>
+                        <input type="number" id="target-value" class="value-input" readonly>
+                        <label for="target-unit" class="unit-label">到单位:</label>
+                        <select id="target-unit" class="unit-select">
+                            <option value="cubic_meter">立方米 (m³)</option>
+                            <option value="cubic_kilometer">立方千米 (km³)</option>
+                            <option value="cubic_centimeter">立方厘米 (cm³)</option>
+                            <option value="cubic_millimeter">立方毫米 (mm³)</option>
+                            <option value="liter">升 (L)</option>
+                            <option value="milliliter">毫升 (mL)</option>
+                            <option value="cubic_inch">立方英寸 (in³)</option>
+                            <option value="cubic_foot">立方英尺 (ft³)</option>
+                            <option value="cubic_yard">立方码 (yd³)</option>
+                            <option value="gallon_us">美加仑 (US gal)</option>
+                            <option value="gallon_uk">英加仑 (UK gal)</option>
+                            <option value="fluid_ounce_us">美液盎司 (US fl oz)</option>
+                            <option value="fluid_ounce_uk">英液盎司 (UK fl oz)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="convert-button" class="convert-button">换算</button>
+
+                <div class="history-container">
+                    <div class="history-title">换算历史</div>
+                    <ul id="history-list" class="history-list"></ul>
+                </div>
+            </div>
+
+            <div class="tool-description">
+                <h3>关于体积单位</h3>
+                <p>体积是物件占有多少空间的量，常用单位包括立方米、升等国际单位制单位，以及立方英寸、立方英尺、加仑等英制单位。</p>
+                <p>1立方米 = 1,000,000立方厘米 = 1,000,000,000立方毫米</p>
+                <p>1立方米 = 1000升 = 1,000,000毫升</p>
+                <p>1立方英寸 = 16.387064立方厘米</p>
+                <p>1立方英尺 = 1,728立方英寸 = 0.0283168466立方米</p>
+                <p>1立方码 = 27立方英尺 = 0.764554858立方米</p>
+                <p>1美加仑 = 231立方英寸 = 3.78541178升</p>
+                <p>1英加仑 = 277.419432立方英寸 = 4.54609188升</p>
+                <p>1美液盎司 = 29.5735296毫升</p>
+                <p>1英液盎司 = 28.4130625毫升</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="volume_converter.js"></script>
+</body>
+</html>

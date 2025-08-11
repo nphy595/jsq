@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试计算器</title>
+    <style>
+        .calculator {
+            width: 300px;
+            margin: 50px auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .display {
+            height: 40px;
+            background-color: #f8f8f8;
+            margin-bottom: 10px;
+            padding: 5px;
+            text-align: right;
+            font-size: 24px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        .btn {
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #e9e9e9;
+        }
+        .operator {
+            background-color: #f0f0f0;
+        }
+        .equals {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="result">0</div>
+        <div class="buttons">
+            <button class="btn" id="clear">C</button>
+            <button class="btn" id="backspace">←</button>
+            <button class="btn" id="percentage">%</button>
+            <button class="btn operator" id="divide">÷</button>
+
+            <button class="btn" id="7">7</button>
+            <button class="btn" id="8">8</button>
+            <button class="btn" id="9">9</button>
+            <button class="btn operator" id="multiply">×</button>
+
+            <button class="btn" id="4">4</button>
+            <button class="btn" id="5">5</button>
+            <button class="btn" id="6">6</button>
+            <button class="btn operator" id="subtract">-</button>
+
+            <button class="btn" id="1">1</button>
+            <button class="btn" id="2">2</button>
+            <button class="btn" id="3">3</button>
+            <button class="btn operator" id="add">+</button>
+
+            <button class="btn" id="0">0</button>
+            <button class="btn" id="decimal">.</button>
+            <button class="btn" id="negative">±</button>
+            <button class="btn equals" id="equals">=</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultDisplay = document.getElementById('result');
+            let currentInput = '0';
+            let firstOperand = null;
+            let operator = null;
+            let shouldResetScreen = false;
+
+            // 数字按钮点击事件
+            document.querySelectorAll('.btn[id^="\d"]').forEach(button => {
+                button.addEventListener('click', () => appendNumber(button.id));
+            });
+
+            // 运算符按钮点击事件
+            document.getElementById('add').addEventListener('click', () => setOperation('+'));
+            document.getElementById('subtract').addEventListener('click', () => setOperation('-'));
+            document.getElementById('multiply').addEventListener('click', () => setOperation('×'));
+            document.getElementById('divide').addEventListener('click', () => setOperation('÷'));
+
+            // 等号按钮点击事件
+            document.getElementById('equals').addEventListener('click', calculate);
+
+            // 清除按钮点击事件
+            document.getElementById('clear').addEventListener('click', clear);
+
+            // 退格按钮点击事件
+            document.getElementById('backspace').addEventListener('click', backspace);
+
+            // 小数点按钮点击事件
+            document.getElementById('decimal').addEventListener('click', appendDecimal);
+
+            // 正负号切换按钮点击事件
+            document.getElementById('negative').addEventListener('click', toggleSign);
+
+            // 百分比按钮点击事件
+            document.getElementById('percentage').addEventListener('click', calculatePercentage);
+
+            function appendNumber(number) {
+                if (currentInput === '0' || shouldResetScreen) {
+                    currentInput = number;
+                    shouldResetScreen = false;
+                } else {
+                    currentInput += number;
+                }
+                updateDisplay();
+            }
+
+            function appendDecimal() {
+                if (shouldResetScreen) {
+                    currentInput = '0.';
+                    shouldResetScreen = false;
+                } else if (!currentInput.includes('.')) {
+                    currentInput += '.';
+                }
+                updateDisplay();
+            }
+
+            function setOperation(op) {
+                if (operator !== null) {
+                    calculate();
+                }
+                firstOperand = parseFloat(currentInput);
+                operator = op;
+                shouldResetScreen = true;
+            }
+
+            function calculate() {
+                if (operator === null || shouldResetScreen) return;
+
+                const secondOperand = parseFloat(currentInput);
+                let result = 0;
+
+                switch (operator) {
+                    case '+':
+                        result = firstOperand + secondOperand;
+                        break;
+                    case '-':
+                        result = firstOperand - secondOperand;
+                        break;
+                    case '×':
+                        result = firstOperand * secondOperand;
+                        break;
+                    case '÷':
+                        if (secondOperand === 0) {
+                            result = '错误';
+                        } else {
+                            result = firstOperand / secondOperand;
+                        }
+                        break;
+                    default:
+                        return;
+                }
+
+                currentInput = String(result);
+                operator = null;
+                firstOperand = null;
+                shouldResetScreen = true;
+                updateDisplay();
+            }
+
+            function clear() {
+                currentInput = '0';
+                firstOperand = null;
+                operator = null;
+                shouldResetScreen = false;
+                updateDisplay();
+            }
+
+            function backspace() {
+                if (shouldResetScreen) {
+                    currentInput = '0';
+                    shouldResetScreen = false;
+                } else if (currentInput.length > 1) {
+                    currentInput = currentInput.slice(0, -1);
+                } else {
+                    currentInput = '0';
+                }
+                updateDisplay();
+            }
+
+            function toggleSign() {
+                if (currentInput === '0') return;
+
+                if (currentInput.startsWith('-')) {
+                    currentInput = currentInput.slice(1);
+                } else {
+                    currentInput = '-' + currentInput;
+                }
+                updateDisplay();
+            }
+
+            function calculatePercentage() {
+                const value = parseFloat(currentInput);
+                currentInput = String(value / 100);
+                updateDisplay();
+            }
+
+            function updateDisplay() {
+                resultDisplay.textContent = currentInput;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时搜索测试</title>
+    <style>
+        /* 基础样式 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .search-container {
+            margin: 20px 0;
+            position: relative;
+            width: 300px;
+        }
+        #search-input {
+            padding: 8px 16px;
+            width: 100%;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        .search-highlight {
+            background-color: #ffeb3b;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <h1>实时搜索测试</h1>
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="搜索功能...">
+        <div id="search-results" class="search-results"></div>
+    </div>
+
+    <script>
+        // 模拟功能数据
+        const features = [
+            { name: '标准计算器', description: '基本的四则运算和百分比计算' },
+            { name: '科学计算器', description: '三角函数、指数、对数等高级计算' },
+            { name: '方程组计算器', description: '求解线性方程组' },
+            { name: '二次方程求解', description: '求解二次方程的根' },
+            { name: '矩阵计算器', description: '矩阵运算和变换' },
+            { name: '多项式除法', description: '多项式的除法运算' },
+            { name: '有理根定理', description: '寻找多项式的有理根' },
+            { name: '完全平方三项式', description: '分解和计算完全平方三项式' },
+            { name: '开根计算器', description: '计算任意数的平方根和立方根' },
+            { name: '四元数计算器', description: '四元数的各种运算' }
+        ];
+
+        // 获取DOM元素
+        const searchInput = document.getElementById('search-input');
+        const searchResults = document.getElementById('search-results');
+
+        // 搜索功能实现
+        function searchFeatures(query) {
+            if (!query || query.length < 1) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+                searchInput.placeholder = '搜索功能...';
+                return;
+            }
+
+            const lowerQuery = query.toLowerCase();
+            const filteredFeatures = features.filter(feature =>
+                feature.name.toLowerCase().includes(lowerQuery) || 
+                feature.description.toLowerCase().includes(lowerQuery)
+            );
+
+            if (filteredFeatures.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">没有找到匹配的功能</div>';
+                searchResults.style.display = 'block';
+                searchInput.placeholder = `搜索: ${query} - 无匹配结果`;
+                return;
+            }
+
+            // 更新占位符显示匹配数量
+            searchInput.placeholder = `搜索: ${query} - 找到 ${filteredFeatures.length} 个匹配`;
+
+            // 高亮匹配文本
+            function highlightText(text, query) {
+                const lowerText = text.toLowerCase();
+                const index = lowerText.indexOf(query);
+                if (index === -1) return text;
+
+                const before = text.substring(0, index);
+                const match = text.substring(index, index + query.length);
+                const after = text.substring(index + query.length);
+
+                return `${before}<span class="search-highlight">${match}</span>${after}`;
+            }
+
+            // 生成搜索结果
+            searchResults.innerHTML = filteredFeatures.map(feature => {
+                const highlightedName = highlightText(feature.name, lowerQuery);
+                const highlightedDesc = highlightText(feature.description, lowerQuery);
+                return `
+                <div class="search-result-item">
+                    <div class="search-result-name">${highlightedName}</div>
+                    <div class="search-result-desc">${highlightedDesc}</div>
+                </div>
+                `;
+            }).join('');
+
+            searchResults.style.display = 'block';
+        }
+
+        // 防抖函数
+        function debounce(func, wait) {
+            let timeout;
+            return function() {
+                const context = this;
+                const args = arguments;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(context, args), wait);
+            };
+        }
+
+        // 使用防抖优化的搜索函数
+        const debouncedSearch = debounce(function(query) {
+            searchFeatures(query);
+        }, 100);
+
+        // 输入事件监听
+        searchInput.addEventListener('input', function() {
+            // 立即显示搜索中状态
+            if (this.value.length > 0) {
+                searchResults.style.display = 'block';
+                searchResults.innerHTML = '<div class="search-result-item">搜索中...</div>';
+            }
+            debouncedSearch(this.value);
+        });
+
+        // 聚焦事件监听
+        searchInput.addEventListener('focus', function() {
+            if (this.value.length >= 1) {
+                searchFeatures(this.value);
+            }
+        });
+
+        // 点击页面其他地方关闭搜索结果
+        document.addEventListener('click', function(event) {
+            if (!searchInput.contains(event.target) && !searchResults.contains(event.target)) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标准计算器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .calculator.standard {
+            width: 350px;
+        }
+
+        .calc-type-switch {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .calc-type-btn {
+            padding: 8px 16px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #f0f4f8;
+            font-weight: bold;
+        }
+
+        .calc-type-btn.active {
+            background-color: #0066cc;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">多功能计算器</div>
+            <div class="navbar-menu">
+                <a href="index.html" class="navbar-link">首页</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link active">计算器 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="standard_calculator.html" class="navbar-link active">标准计算器</a>
+                        <a href="scientific.html" class="navbar-link">科学计算器</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">数学工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="math_tools.html" class="navbar-link">全部工具</a>
+                        <a href="equation_solver.html" class="navbar-link">方程组计算器</a>
+                        <a href="quadratic_equation.html" class="navbar-link">二次方程求解</a>
+                        <a href="matrix_calculator.html" class="navbar-link">矩阵计算器</a>
+                        <a href="polynomial_division.html" class="navbar-link">多项式除法</a>
+                        <a href="rational_root.html" class="navbar-link">有理根定理</a>
+                        <a href="perfect_square_trinomial.html" class="navbar-link">完全平方三项式</a>
+                        <a href="root_calculator.html" class="navbar-link">开根计算器</a>
+                        <a href="quaternion_calculator.html" class="navbar-link">四元数计算器</a>
+                        <a href="substitution_method.html" class="navbar-link">代入法求解</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">单位换算 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="unit_converter.html" class="navbar-link">全部单位</a>
+                        <a href="length_converter.html" class="navbar-link">长度</a>
+                        <a href="weight_converter.html" class="navbar-link">重量</a>
+                        <a href="area_converter.html" class="navbar-link">面积</a>
+                        <a href="volume_converter.html" class="navbar-link">体积</a>
+                        <a href="temperature_converter.html" class="navbar-link">温度</a>
+                        <a href="time_converter.html" class="navbar-link">时间</a>
+                        <a href="speed_converter.html" class="navbar-link">速度</a>
+                        <a href="energy_converter.html" class="navbar-link">能量</a>
+                        <a href="power_converter.html" class="navbar-link">功率</a>
+                        <a href="pressure_converter.html" class="navbar-link">压力</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">函数工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="function_graph.html" class="navbar-link">函数图像绘制</a>
+                        <a href="trigonometric.html" class="navbar-link">三角函数计算器</a>
+                        <a href="logarithmic.html" class="navbar-link">对数指数计算器</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索工具...">
+                <button id="search-button" class="search-button">搜索</button>
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+        </div>
+    </nav>
+
+    <div class="calculator-container">
+        <div class="calculator standard">
+            <div class="calc-type-switch">
+                <button class="calc-type-btn active">标准</button>
+                <button class="calc-type-btn" onclick="window.location.href='scientific.html'">科学</button>
+            </div>
+            <div class="display">
+                <div id="standard-result">0</div>
+                <div class="memory-indicator">M</div>
+            </div>
+            <div class="buttons">
+                <button class="btn function" id="standard-memory-clear">MC</button>
+                <button class="btn function" id="standard-memory-recall">MR</button>
+                <button class="btn function" id="standard-memory-add">M+</button>
+                <button class="btn function" id="standard-memory-subtract">M-</button>
+
+                <button class="btn function" id="standard-clear">C</button>
+                <button class="btn function" id="standard-backspace">←</button>
+                <button class="btn function" id="standard-percentage">%</button>
+                <button class="btn operator" id="standard-divide">÷</button>
+
+                <button class="btn number" id="standard-7">7</button>
+                <button class="btn number" id="standard-8">8</button>
+                <button class="btn number" id="standard-9">9</button>
+                <button class="btn operator" id="standard-multiply">×</button>
+
+                <button class="btn number" id="standard-4">4</button>
+                <button class="btn number" id="standard-5">5</button>
+                <button class="btn number" id="standard-6">6</button>
+                <button class="btn operator" id="standard-subtract">-</button>
+
+                <button class="btn number" id="standard-1">1</button>
+                <button class="btn number" id="standard-2">2</button>
+                <button class="btn number" id="standard-3">3</button>
+                <button class="btn operator" id="standard-add">+</button>
+
+                <button class="btn number" id="standard-0">0</button>
+                <button class="btn number" id="standard-decimal">.</button>
+                <button class="btn function" id="standard-negative">±</button>
+                <button class="btn equals" id="standard-equals">=</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+// 标准计算器功能实现
+document.addEventListener('DOMContentLoaded', function() {
+    // 检查是否在标准计算器页面
+    if (document.getElementById('standard-result')) {
+        const resultDisplay = document.getElementById('standard-result');
+        let currentInput = '0';
+        let firstOperand = null;
+        let operator = null;
+        let shouldResetScreen = false;
+
+        // 数字按钮点击事件
+        document.querySelectorAll('.number[id^="standard-"]').forEach(button => {
+            const number = button.id.replace('standard-', '');
+            button.addEventListener('click', () => appendNumber(number));
+        });
+
+        // 运算符按钮点击事件
+        document.querySelectorAll('.operator[id^="standard-"]').forEach(button => {
+            const op = button.textContent;
+            button.addEventListener('click', () => setOperation(op));
+        });
+
+        // 等号按钮点击事件
+        document.getElementById('standard-equals').addEventListener('click', calculate);
+
+        // 清除按钮点击事件
+        document.getElementById('standard-clear').addEventListener('click', clear);
+
+        // 退格按钮点击事件
+        document.getElementById('standard-backspace').addEventListener('click', backspace);
+
+        // 小数点按钮点击事件
+        document.getElementById('standard-decimal').addEventListener('click', appendDecimal);
+
+        // 正负号切换按钮点击事件
+        document.getElementById('standard-negative').addEventListener('click', toggleSign);
+
+        // 百分比按钮点击事件
+        document.getElementById('standard-percentage').addEventListener('click', calculatePercentage);
+
+        // 记忆功能按钮点击事件
+        document.getElementById('standard-memory-clear').addEventListener('click', memoryClear);
+        document.getElementById('standard-memory-recall').addEventListener('click', memoryRecall);
+        document.getElementById('standard-memory-add').addEventListener('click', memoryAdd);
+        document.getElementById('standard-memory-subtract').addEventListener('click', memorySubtract);
+
+        let memoryValue = 0;
+        const memoryIndicator = document.querySelector('.memory-indicator');
+
+        function appendNumber(number) {
+            if (currentInput === '0' || shouldResetScreen) {
+                currentInput = number;
+                shouldResetScreen = false;
+            } else {
+                currentInput += number;
+            }
+            updateDisplay();
+        }
+
+        function appendDecimal() {
+            if (shouldResetScreen) {
+                currentInput = '0.';
+                shouldResetScreen = false;
+            } else if (!currentInput.includes('.')) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+
+        function setOperation(op) {
+            if (operator !== null) {
+                calculate();
+            }
+            firstOperand = parseFloat(currentInput);
+            operator = op;
+            shouldResetScreen = true;
+        }
+
+        function calculate() {
+            if (operator === null || shouldResetScreen) return;
+
+            const secondOperand = parseFloat(currentInput);
+            let result = 0;
+
+            switch (operator) {
+                case '+':
+                    result = firstOperand + secondOperand;
+                    break;
+                case '-':
+                    result = firstOperand - secondOperand;
+                    break;
+                case '×':
+                    result = firstOperand * secondOperand;
+                    break;
+                case '÷':
+                    if (secondOperand === 0) {
+                        result = '错误';
+                    } else {
+                        result = firstOperand / secondOperand;
+                    }
+                    break;
+                default:
+                    return;
+            }
+
+            // 处理结果显示，避免过多小数位
+            if (typeof result === 'number') {
+                if (result % 1 !== 0) {
+                    result = result.toFixed(10).replace(/\.?0+$/, '');
+                }
+            }
+
+            currentInput = String(result);
+            operator = null;
+            firstOperand = null;
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        function clear() {
+            currentInput = '0';
+            firstOperand = null;
+            operator = null;
+            shouldResetScreen = false;
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (shouldResetScreen) {
+                currentInput = '0';
+                shouldResetScreen = false;
+            } else if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function toggleSign() {
+            if (currentInput === '0') return;
+
+            if (currentInput.startsWith('-')) {
+                currentInput = currentInput.slice(1);
+            } else {
+                currentInput = '-' + currentInput;
+            }
+            updateDisplay();
+        }
+
+        function calculatePercentage() {
+            const value = parseFloat(currentInput);
+            currentInput = String(value / 100);
+            updateDisplay();
+        }
+
+        function memoryClear() {
+            memoryValue = 0;
+            memoryIndicator.style.visibility = 'hidden';
+        }
+
+        function memoryRecall() {
+            currentInput = String(memoryValue);
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        function memoryAdd() {
+            memoryValue += parseFloat(currentInput);
+            memoryIndicator.style.visibility = 'visible';
+            shouldResetScreen = true;
+        }
+
+        function memorySubtract() {
+            memoryValue -= parseFloat(currentInput);
+            memoryIndicator.style.visibility = 'visible';
+            shouldResetScreen = true;
+        }
+
+        function updateDisplay() {
+            // 处理过长的数字显示
+            if (currentInput.length > 12) {
+                if (currentInput === '错误') {
+                    resultDisplay.textContent = currentInput;
+                } else {
+                    // 转换为科学计数法
+                    const num = parseFloat(currentInput);
+                    resultDisplay.textContent = num.toExponential(8);
+                }
+            } else {
+                resultDisplay.textContent = currentInput;
+            }
+        }
+
+        // 初始化内存指示器
+        memoryIndicator.style.visibility = 'hidden';
+    }
+});
+    </script>
+</body>
+</html>

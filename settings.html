@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置 - 多功能计算器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 100px;
+        }
+
+        .settings-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+
+        .setting-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .setting-label {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .theme-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .theme-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .theme-option input {
+            margin-right: 5px;
+        }
+
+        .language-select {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-button {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .save-button:hover {
+            background-color: #0052a3;
+        }
+
+        .reset-button {
+            background-color: #f0f4f8;
+            color: #333;
+        }
+
+        .reset-button:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* 暗色主题样式 */
+        .dark-mode .settings-container {
+            background-color: #2d3748;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode .section-title {
+            color: #90cdf4;
+        }
+
+        .dark-mode .setting-label {
+            color: #e2e8f0;
+        }
+
+        .dark-mode .language-select {
+            background-color: #4a5568;
+            border-color: #718096;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .reset-button {
+            background-color: #4a5568;
+            color: #e2e8f0;
+        }
+
+        .dark-mode .reset-button:hover {
+            background-color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">多功能计算器</div>
+            <div class="navbar-menu">
+                <a href="index.html" class="navbar-link">首页</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">计算器 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="standard_calculator.html" class="navbar-link">标准计算器</a>
+                        <a href="scientific.html" class="navbar-link">科学计算器</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">数学工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="math_tools.html" class="navbar-link">全部工具</a>
+                        <a href="equation_solver.html" class="navbar-link">方程组计算器</a>
+                        <a href="quadratic_equation.html" class="navbar-link">二次方程求解</a>
+                        <a href="matrix_calculator.html" class="navbar-link">矩阵计算器</a>
+                        <a href="polynomial_division.html" class="navbar-link">多项式除法</a>
+                        <a href="rational_root.html" class="navbar-link">有理根定理</a>
+                        <a href="perfect_square_trinomial.html" class="navbar-link">完全平方三项式</a>
+                        <a href="root_calculator.html" class="navbar-link">开根计算器</a>
+                        <a href="quaternion_calculator.html" class="navbar-link">四元数计算器</a>
+                        <a href="substitution_method.html" class="navbar-link">代入法求解</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">单位换算 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="unit_converter.html" class="navbar-link">全部单位</a>
+                        <a href="length_converter.html" class="navbar-link">长度</a>
+                        <a href="weight_converter.html" class="navbar-link">重量</a>
+                        <a href="area_converter.html" class="navbar-link">面积</a>
+                        <a href="volume_converter.html" class="navbar-link">体积</a>
+                        <a href="temperature_converter.html" class="navbar-link">温度</a>
+                        <a href="time_converter.html" class="navbar-link">时间</a>
+                        <a href="speed_converter.html" class="navbar-link">速度</a>
+                        <a href="energy_converter.html" class="navbar-link">能量</a>
+                        <a href="power_converter.html" class="navbar-link">功率</a>
+                        <a href="pressure_converter.html" class="navbar-link">压力</a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button class="dropdown-btn navbar-link">函数工具 ▾</button>
+                    <div class="dropdown-content">
+                        <a href="function_graph.html" class="navbar-link">函数图像绘制</a>
+                        <a href="trigonometric.html" class="navbar-link">三角函数计算器</a>
+                        <a href="logarithmic.html" class="navbar-link">对数指数计算器</a>
+                    </div>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索功能...">
+                <button id="search-button" class="search-button">搜索</button>
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <button id="theme-toggle" class="theme-toggle">🌙</button>
+            <div class="dropdown">
+                <button class="dropdown-btn navbar-link">设置 ▾</button>
+                <div class="dropdown-content">
+                    <a href="settings.html" class="navbar-link active">设置页面</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="settings-container" data-i18n="settings-container">
+        <h1 data-i18n="settings-title">设置</h1>
+
+        <div class="settings-section">
+            <h2 class="section-title" data-i18n="theme-settings">主题设置</h2>
+            <div class="setting-item">
+                <span class="setting-label" data-i18n="select-theme">选择主题:</span>
+                <div class="theme-options">
+                    <label class="theme-option" data-i18n="light-mode-option">
+                        <input type="radio" name="theme" value="light" checked> <span data-i18n="light-mode">明亮模式</span>
+                    </label>
+                    <label class="theme-option" data-i18n="dark-mode-option">
+                        <input type="radio" name="theme" value="dark"> <span data-i18n="dark-mode">暗色模式</span>
+                    </label>
+                    <label class="theme-option" data-i18n="system-mode-option">
+                        <input type="radio" name="theme" value="system"> <span data-i18n="system-mode">跟随系统</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2 class="section-title" data-i18n="language-settings">语言设置</h2>
+            <div class="setting-item">
+                <span class="setting-label" data-i18n="select-language">选择语言:</span>
+                <select class="language-select" id="language-select">
+                    <option value="zh-CN">简体中文</option>
+                    <option value="en-US">English</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2 class="section-title" data-i18n="interface-settings">界面设置</h2>
+            <div class="setting-item">
+                <span class="setting-label" data-i18n="navbar-position">导航栏位置:</span>
+                <select class="language-select" id="navbar-position">
+                    <option value="top" data-i18n="navbar-top-option">顶部 (默认)</option>
+                    <option value="left" data-i18n="navbar-left-option">左侧</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <span class="setting-label" data-i18n="show-labels">显示导航栏标签:</span>
+                <label class="theme-option" data-i18n="show-labels-option">
+                    <input type="checkbox" id="show-labels" checked> <span data-i18n="show">显示</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="action-button reset-button" id="reset-settings" data-i18n="reset-button">重置设置</button>
+            <button class="action-button save-button" id="save-settings" data-i18n="save-button">保存设置</button>
+        </div>
+    </div>
+
+    <script>
+        // 主题切换逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查本地存储中的主题设置
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.classList.toggle('dark-mode', savedTheme === 'dark');
+                document.querySelector(`input[name="theme"][value="${savedTheme}"]`).checked = true;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                // 跟随系统
+                document.documentElement.classList.add('dark-mode');
+                document.querySelector('input[name="theme"][value="system"]').checked = true;
+            }
+
+            // 主题切换
+            document.querySelectorAll('input[name="theme"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'dark') {
+                        document.documentElement.classList.add('dark-mode');
+                        localStorage.setItem('theme', 'dark');
+                    } else if (this.value === 'light') {
+                        document.documentElement.classList.remove('dark-mode');
+                        localStorage.setItem('theme', 'light');
+                    } else if (this.value === 'system') {
+                        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                            document.documentElement.classList.add('dark-mode');
+                        } else {
+                            document.documentElement.classList.remove('dark-mode');
+                        }
+                        localStorage.setItem('theme', 'system');
+                    }
+                });
+            });
+
+            // 语言切换功能
+            const languageSelect = document.getElementById('language-select');
+            const savedLanguage = localStorage.getItem('language') || 'zh-CN';
+            languageSelect.value = savedLanguage;
+            updateLanguage(savedLanguage);
+
+            languageSelect.addEventListener('change', function() {
+                const selectedLanguage = this.value;
+                localStorage.setItem('language', selectedLanguage);
+                updateLanguage(selectedLanguage);
+            });
+
+            // 更新页面语言
+            function updateLanguage(language) {
+                // 定义翻译
+                const translations = {
+                    'zh-CN': {
+                        'settings-title': '设置',
+                        'theme-settings': '主题设置',
+                        'select-theme': '选择主题:',
+                        'light-mode': '明亮模式',
+                        'dark-mode': '暗色模式',
+                        'system-mode': '跟随系统',
+                        'language-settings': '语言设置',
+                        'select-language': '选择语言:',
+                        'interface-settings': '界面设置',
+                        'navbar-position': '导航栏位置:',
+                        'navbar-top': '顶部 (默认)',
+                        'navbar-left': '左侧',
+                        'show-labels': '显示导航栏标签:',
+                        'show': '显示',
+                        'reset-settings': '重置设置',
+                        'save-settings': '保存设置',
+                        'confirm-reset': '确定要重置所有设置吗？',
+                        'settings-saved': '设置已保存！'
+                    },
+                    'en-US': {
+                        'settings-title': 'Settings',
+                        'theme-settings': 'Theme Settings',
+                        'select-theme': 'Select Theme:',
+                        'light-mode': 'Light Mode',
+                        'dark-mode': 'Dark Mode',
+                        'system-mode': 'Follow System',
+                        'language-settings': 'Language Settings',
+                        'select-language': 'Select Language:',
+                        'interface-settings': 'Interface Settings',
+                        'navbar-position': 'Navbar Position:',
+                        'navbar-top': 'Top (Default)',
+                        'navbar-left': 'Left',
+                        'show-labels': 'Show Navbar Labels:',
+                        'show': 'Show',
+                        'reset-settings': 'Reset Settings',
+                        'save-settings': 'Save Settings',
+                        'confirm-reset': 'Are you sure you want to reset all settings?',
+                        'settings-saved': 'Settings saved!'
+                    }
+                };
+
+                // 更新页面标题
+                document.querySelector('title').textContent = language === 'zh-CN' ? '设置 - 多功能计算器' : 'Settings - Multi-Function Calculator';
+
+                // 更新设置页面标题
+                document.querySelector('h1').textContent = translations[language]['settings-title'];
+
+                // 更新主题设置部分
+                document.querySelectorAll('.section-title')[0].textContent = translations[language]['theme-settings'];
+                document.querySelectorAll('.setting-label')[0].textContent = translations[language]['select-theme'];
+                document.querySelectorAll('.theme-option')[0].querySelector('span').textContent = translations[language]['light-mode'];
+                document.querySelectorAll('.theme-option')[1].querySelector('span').textContent = translations[language]['dark-mode'];
+                document.querySelectorAll('.theme-option')[2].querySelector('span').textContent = translations[language]['system-mode'];
+
+                // 更新语言设置部分
+                document.querySelectorAll('.section-title')[1].textContent = translations[language]['language-settings'];
+                document.querySelectorAll('.setting-label')[1].textContent = translations[language]['select-language'];
+
+                // 更新界面设置部分
+                document.querySelectorAll('.section-title')[2].textContent = translations[language]['interface-settings'];
+                document.querySelectorAll('.setting-label')[2].textContent = translations[language]['navbar-position'];
+                document.querySelectorAll('#navbar-position option')[0].textContent = translations[language]['navbar-top'];
+                document.querySelectorAll('#navbar-position option')[1].textContent = translations[language]['navbar-left'];
+                document.querySelectorAll('.setting-label')[3].textContent = translations[language]['show-labels'];
+                document.querySelector('#show-labels + span').textContent = translations[language]['show'];
+
+                // 更新按钮文本
+                document.querySelector('#reset-settings').textContent = translations[language]['reset-settings'];
+                document.querySelector('#save-settings').textContent = translations[language]['save-settings'];
+
+                // 更新导航栏文本
+                document.querySelector('.navbar-logo').textContent = language === 'zh-CN' ? '多功能计算器' : 'Multi-Function Calculator';
+                document.querySelectorAll('.dropdown-btn')[0].textContent = language === 'zh-CN' ? '计算器 ▾' : 'Calculators ▾';
+                document.querySelectorAll('.dropdown-btn')[1].textContent = language === 'zh-CN' ? '数学工具 ▾' : 'Math Tools ▾';
+                document.querySelectorAll('.dropdown-btn')[2].textContent = language === 'zh-CN' ? '单位换算 ▾' : 'Unit Conversion ▾';
+                document.querySelectorAll('.dropdown-btn')[3].textContent = language === 'zh-CN' ? '函数工具 ▾' : 'Function Tools ▾';
+                document.querySelectorAll('.dropdown-btn')[4].textContent = language === 'zh-CN' ? '设置 ▾' : 'Settings ▾';
+                document.querySelector('#search-input').placeholder = language === 'zh-CN' ? '搜索功能...' : 'Search functions...';
+            }
+
+            // 导航栏位置设置
+            const navbarPosition = document.getElementById('navbar-position');
+            const savedNavbarPosition = localStorage.getItem('navbarPosition') || 'top';
+            navbarPosition.value = savedNavbarPosition;
+
+            // 显示导航栏标签设置
+            const showLabels = document.getElementById('show-labels');
+            const savedShowLabels = localStorage.getItem('showLabels') !== null ? localStorage.getItem('showLabels') === 'true' : true;
+            showLabels.checked = savedShowLabels;
+
+            // 保存设置
+            document.getElementById('save-settings').addEventListener('click', function() {
+                const currentLanguage = localStorage.getItem('language') || 'zh-CN';
+
+                // 保存主题设置
+                const selectedTheme = document.querySelector('input[name="theme"]:checked').value;
+                if (selectedTheme === 'dark') {
+                    document.documentElement.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else if (selectedTheme === 'light') {
+                    document.documentElement.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                } else if (selectedTheme === 'system') {
+                    localStorage.setItem('theme', 'system');
+                }
+
+                // 保存语言设置
+                const language = document.getElementById('language-select').value;
+                localStorage.setItem('language', language);
+
+                // 保存导航栏位置
+                const navbarPos = document.getElementById('navbar-position').value;
+                localStorage.setItem('navbarPosition', navbarPos);
+
+                // 保存是否显示标签
+                const showLab = document.getElementById('show-labels').checked;
+                localStorage.setItem('showLabels', showLab);
+
+                // 显示保存成功提示
+                alert(currentLanguage === 'zh-CN' ? '设置已保存！' : 'Settings saved!');
+
+                // 应用导航栏位置变化
+                window.dispatchEvent(new Event('storage'));
+            });
+
+            // 重置设置
+            document.getElementById('reset-settings').addEventListener('click', function() {
+                const currentLanguage = localStorage.getItem('language') || 'zh-CN';
+                if (confirm(currentLanguage === 'zh-CN' ? '确定要重置所有设置吗？' : 'Are you sure you want to reset all settings?')) {
+                    // 重置主题
+                    document.documentElement.classList.remove('dark-mode');
+                    document.querySelector('input[name="theme"][value="light"]').checked = true;
+
+                    // 重置语言
+                    document.getElementById('language-select').value = 'zh-CN';
+                    updateLanguage('zh-CN');
+
+                    // 重置导航栏位置
+                    document.getElementById('navbar-position').value = 'top';
+
+                    // 重置显示标签
+                    document.getElementById('show-labels').checked = true;
+
+                    // 清除本地存储
+                    localStorage.removeItem('theme');
+                    localStorage.removeItem('language');
+                    localStorage.removeItem('navbarPosition');
+                    localStorage.removeItem('showLabels');
+
+                    // 应用导航栏位置变化
+                    window.dispatchEvent(new Event('storage'));
+                }
+            });
+
+            // 应用导航栏标签设置
+            function applyNavbarLabels() {
+                const showLabels = localStorage.getItem('showLabels') !== null ? localStorage.getItem('showLabels') === 'true' : true;
+                const navbarLinks = document.querySelectorAll('.navbar-link, .dropdown-btn');
+
+                if (showLabels) {
+                    navbarLinks.forEach(link => {
+                        link.style.textIndent = '0';
+                    });
+                } else {
+                    navbarLinks.forEach(link => {
+                        link.style.textIndent = '-9999px';
+                        link.style.width = '40px';
+                        link.style.textAlign = 'center';
+                    });
+                }
+            }
+
+            // 初始应用导航栏标签设置
+            applyNavbarLabels();
+
+            // 监听存储变化，实时更新导航栏标签
+            window.addEventListener('storage', function(event) {
+                if (event.key === 'showLabels') {
+                    applyNavbarLabels();
+                }
+            });
+        });
+    </script>"][value=
